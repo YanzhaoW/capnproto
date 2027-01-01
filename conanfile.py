@@ -134,6 +134,7 @@ class CapnprotoConan(ConanFile):
             fix_apple_shared_install_name(self)
 
     def package_info(self):
+        self.cpp_info.set_property("cmake_file_name", "")
         self.cpp_info.set_property("cmake_find_mode", "none")
         self.cpp_info.builddirs.append(self._cmake_folder)
 
