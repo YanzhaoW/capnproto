@@ -133,6 +133,9 @@ class CapnprotoConan(ConanFile):
         if self.settings.os == "Macos":
             fix_apple_shared_install_name(self)
 
+    def package_info(self):
+        self.cpp_info.set_property("cmake_find_mode", "none")
+        self.cpp_info.builddirs.append(self._cmake_folder)
 
     # @property
     # def _capnp_components(self):
@@ -199,28 +202,28 @@ class CapnprotoConan(ConanFile):
     # def package_info(self):
     #     pass
 
-        # self.cpp_info.set_property("cmake_find_mode", "none")
-        # self.cpp_info.builddirs.append(self._cmake_folder)
+    # self.cpp_info.set_property("cmake_find_mode", "none")
+    # self.cpp_info.builddirs.append(self._cmake_folder)
 
-        # self.cpp_info.set_property("cmake_file_name", "CapnProto")
-        # self.cpp_info.set_property("cmake_find_mode", "config")
-        # capnprotomacros = os.path.join(
-        #     self._cmake_folder, "CapnProtoMacros.cmake"
-        # )
-        # self.cpp_info.set_property("cmake_build_modules", [capnprotomacros])
+    # self.cpp_info.set_property("cmake_file_name", "CapnProto")
+    # self.cpp_info.set_property("cmake_find_mode", "config")
+    # capnprotomacros = os.path.join(
+    #     self._cmake_folder, "CapnProtoMacros.cmake"
+    # )
+    # self.cpp_info.set_property("cmake_build_modules", [capnprotomacros])
 
-        # for name, comp_info in self._capnp_components.items():
-        #     self.cpp_info.components[name].set_property(
-        #         "cmake_target_name", f"CapnProto::{name}"
-        #     )
-        #     self.cpp_info.components[name].builddirs.append(self._cmake_folder)
-        #     self.cpp_info.components[name].set_property(
-        #         "pkg_config_name", name
-        #     )
-        #     self.cpp_info.components[name].libs = [name]
-        #     self.cpp_info.components[name].requires = comp_info.get(
-        #         "requires", []
-        #     )
-        #     self.cpp_info.components[name].system_libs = comp_info.get(
-        #         "system_libs", []
-        #     )
+    # for name, comp_info in self._capnp_components.items():
+    #     self.cpp_info.components[name].set_property(
+    #         "cmake_target_name", f"CapnProto::{name}"
+    #     )
+    #     self.cpp_info.components[name].builddirs.append(self._cmake_folder)
+    #     self.cpp_info.components[name].set_property(
+    #         "pkg_config_name", name
+    #     )
+    #     self.cpp_info.components[name].libs = [name]
+    #     self.cpp_info.components[name].requires = comp_info.get(
+    #         "requires", []
+    #     )
+    #     self.cpp_info.components[name].system_libs = comp_info.get(
+    #         "system_libs", []
+    #     )
